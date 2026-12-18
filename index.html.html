@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bạn là ly cà phê nào? Test tính cách vui</title>
+<meta name="claude:search" content="Trang test tính cách vui bằng tiếng Việt: trả lời 8 câu hỏi để biết mình giống ly cà phê nào (cà phê đen đá, bạc xỉu, cà phê muối, cà phê trứng). Có sẵn các vị trí đặt banner quảng cáo. Giống các quiz giải trí trên mạng xã hội.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E6EEEA;--ink:#1D2B26;--mute:#566660;--card:#F7FAF8;--line:#BFD0C8;--accent:#5B3A29;--on-accent:#fff;--yolk:#F2C14E;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141C19;--ink:#E9F0EC;--mute:#9DB0A7;--card:#1D2823;--line:#33453E;--accent:#F2C14E;--on-accent:#1D1408;--yolk:#F2C14E}}
+:root[data-theme="dark"]{--bg:#141C19;--ink:#E9F0EC;--mute:#9DB0A7;--card:#1D2823;--line:#33453E;--accent:#F2C14E;--on-accent:#1D1408;--yolk:#F2C14E}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+main{max-width:640px;margin:0 auto;padding:20px 18px 48px}
+h1{font-size:clamp(1.9rem,7vw,2.8rem);line-height:1.15;font-weight:800;margin:8px 0 12px;letter-spacing:-.01em}
+p{margin:0 0 14px}
+.mute{color:var(--mute)}
+.ad{border:1.5px dashed var(--line);color:var(--mute);text-align:center;font-size:.8rem;padding:18px 8px;margin:22px 0;border-radius:6px;min-height:90px;display:flex;align-items:center;justify-content:center}
+.ad.rect{min-height:250px}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--accent);color:var(--on-accent);border:0;padding:14px 24px;border-radius:999px;font-weight:600;font-size:1rem}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+button:focus-visible{outline:3px solid var(--yolk);outline-offset:2px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0 22px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.q{font-size:1.3rem;font-weight:600;line-height:1.35;margin-bottom:18px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.opt:hover{border-color:var(--accent)}
+.hidden{display:none}
+.res-name{font-size:clamp(2rem,8vw,3rem);font-weight:800;line-height:1.1;margin:6px 0 4px}
+.tag{display:inline-block;background:var(--yolk);color:#1D1408;font-weight:600;padding:3px 12px;border-radius:999px;font-size:.9rem;margin-bottom:14px}
+.traits{padding-left:20px;margin:0 0 18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+footer{font-size:.8rem;color:var(--mute);margin-top:34px;border-top:1px solid var(--line);padding-top:14px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <!-- QUẢNG CÁO 1: banner đầu trang. Dán mã AdSense/mạng quảng cáo vào đây -->
+  <div class="ad" id="ad-top">Vị trí quảng cáo: banner đầu trang</div>
+
+  <section id="start">
+    <h1>Bạn là ly cà phê nào?</h1>
+    <p class="mute">8 câu hỏi, chưa đến 1 phút. Trả lời theo phản xạ đầu tiên, đừng nghĩ nhiều.</p>
+    <button class="btn" id="go">Bắt đầu làm test</button>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="mute" id="count"></div>
+    <div class="bar"><i id="fill"></i></div>
+    <div class="q" id="q"></div>
+    <div id="opts"></div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="mute">Kết quả của bạn</div>
+    <div class="res-name" id="rname"></div>
+    <div class="tag" id="rtag"></div>
+    <p id="rdesc"></p>
+    <ul class="traits" id="rtraits"></ul>
+    <!-- QUẢNG CÁO 2: hình chữ nhật, nơi có giá trị cao nhất vì người xem vừa xem xong kết quả -->
+    <div class="ad rect" id="ad-result">Vị trí quảng cáo: ô vuông ở trang kết quả</div>
+    <div class="row">
+      <button class="btn" id="share">Chia sẻ kết quả</button>
+      <button class="btn ghost" id="again">Làm lại</button>
+    </div>
+    <p class="mute" id="msg" role="status" style="margin-top:12px"></p>
+  </section>
+
+  <!-- QUẢNG CÁO 3: cuối trang -->
+  <div class="ad" id="ad-bottom">Vị trí quảng cáo: banner cuối trang</div>
+
+  <footer>Bài test mang tính giải trí, không phải đánh giá tâm lý chuyên môn.</footer>
+</main>
+
+<script>
+const TYPES={
+ den:{n:"Cà phê đen đá",t:"Thẳng, nhanh, gọn",d:"Bạn nói điều mình nghĩ và làm điều mình nói. Người ngoài thấy bạn hơi “đắng”, nhưng ai cần một lời khuyên thật lòng đều tìm đến bạn.",
+  tr:["Quyết định nhanh, ít vòng vo","Ghét họp dài và tin nhắn lửng lơ","Đáng tin khi mọi thứ đang rối"]},
+ bac:{n:"Bạc xỉu",t:"Dịu, ngọt, dễ gần",d:"Bạn là người giữ không khí êm trong nhóm. Bạn biết lắng nghe, nhớ sở thích của bạn bè và hiếm khi làm ai khó xử.",
+  tr:["Giỏi kết nối và làm dịu căng thẳng","Hay nhường nhịn, đôi lúc quên bản thân","Ở cạnh bạn thấy nhẹ nhõm"]},
+ muoi:{n:"Cà phê muối",t:"Bất ngờ, nhiều tầng",d:"Mới gặp bạn thấy lạ, quen rồi mới thấy hợp. Bạn trầm hơn vẻ ngoài và có gu riêng khó nhầm với ai.",
+  tr:["Quan sát kỹ, nói ít nhưng trúng","Thích thử thứ mới theo cách riêng","Càng hiểu càng thấy cuốn"]},
+ trung:{n:"Cà phê trứng",t:"Ấm, sáng tạo, mê chuyện",d:"Bạn nhiều ý tưởng và biết biến chuyện bình thường thành câu chuyện hay. Bạn thích tận hưởng và thường là người rủ cả nhóm đi đâu đó.",
+  tr:["Giàu trí tưởng tượng, hay nghĩ ra trò mới","Thích cảm giác thưởng thức, không vội","Đôi khi bắt đầu nhiều hơn hoàn thành"]}
+};
+const Q=[
+ ["Cuối tuần rảnh, bạn thường…",["Dọn dẹp, lên kế hoạch tuần mới","Hẹn bạn thân đi ăn, tám chuyện","Đi lang thang một quán lạ một mình","Thử làm thứ gì đó mới toanh"],["den","bac","muoi","trung"]],
+ ["Bạn bè nhắn hỏi ý kiến, bạn trả lời kiểu…",["Nói thẳng, có gì nói đó","Nhẹ nhàng, sợ họ buồn","Ngẫm một lúc rồi đưa góc nhìn khác","Kể chuyện tương tự cho dễ hiểu"],["den","bac","muoi","trung"]],
+ ["Chuyến đi lý tưởng là…",["Lịch trình rõ, đi đúng giờ","Đi cùng nhóm bạn, vui là chính","Chỗ ít người, yên tĩnh","Thấy gì hay thì rẽ vào"],["den","bac","muoi","trung"]],
+ ["Điều làm bạn bực nhất?",["Người làm việc chậm, hứa mà không làm","Cãi vã, không khí căng","Bị ép phải nói khi chưa muốn","Mọi thứ nhàm chán, lặp lại"],["den","bac","muoi","trung"]],
+ ["Trong nhóm, bạn thường là người…",["Chốt việc","Giữ hòa khí","Nói ít nhưng câu nào cũng trúng","Nghĩ ra trò vui"],["den","bac","muoi","trung"]],
+ ["Buổi sáng lý tưởng của bạn?",["Dậy sớm, xong việc quan trọng trước","Ngủ thêm chút rồi ăn sáng với người thân","Pha ly gì đó, ngồi yên một mình","Nằm nghĩ ý tưởng mới trước khi dậy"],["den","bac","muoi","trung"]],
+ ["Nếu được tặng một món quà, bạn thích…",["Thứ dùng được ngay","Thứ có tình cảm, tự tay làm","Thứ độc đáo, ít ai có","Trải nghiệm: vé, chuyến đi, buổi học"],["den","bac","muoi","trung"]],
+ ["Câu nào giống bạn nhất?",["“Làm đi, đừng bàn nữa”","“Ừ, mình thế nào cũng được”","“Để mình xem đã”","“Ê, mình có ý này hay lắm”"],["den","bac","muoi","trung"]]
+];
+const $=id=>document.getElementById(id);
+let i=0,score,winner;
+function show(id){["start","quiz","result"].forEach(s=>$(s).classList.toggle("hidden",s!==id))}
+function render(){
+  const [q,o,k]=Q[i];
+  $("count").textContent="Câu "+(i+1)+" / "+Q.length;
+  $("fill").style.width=(i/Q.length*100)+"%";
+  $("q").textContent=q;
+  $("opts").innerHTML="";
+  o.forEach((t,j)=>{const b=document.createElement("button");b.className="opt";b.textContent=t;
+    b.onclick=()=>{score[k[j]]++;i++;i<Q.length?render():finish()};$("opts").appendChild(b)});
+}
+function finish(){
+  winner=Object.keys(score).sort((a,b)=>score[b]-score[a])[0];
+  const r=TYPES[winner];
+  $("rname").textContent=r.n;$("rtag").textContent=r.t;$("rdesc").textContent=r.d;
+  $("rtraits").innerHTML=r.tr.map(x=>"<li></li>").join("");
+  [...$("rtraits").children].forEach((li,n)=>li.textContent=r.tr[n]);
+  $("msg").textContent="";
+  show("result");window.scrollTo(0,0);
+}
+function start(){i=0;score={den:0,bac:0,muoi:0,trung:0};show("quiz");render()}
+$("go").onclick=start;$("again").onclick=start;
+$("share").onclick=async()=>{
+  const text="Mình là “"+TYPES[winner].n+"” – "+TYPES[winner].t+". Bạn là ly cà phê nào? Làm thử nhé!";
+  try{
+    if(navigator.share){await navigator.share({title:document.title,text,url:location.href});}
+    else{await navigator.clipboard.writeText(text+" "+location.href);$("msg").textContent="Đã sao chép. Dán gửi bạn bè nhé.";}
+  }catch(e){$("msg").textContent="Chưa chia sẻ được. Bạn có thể chụp màn hình kết quả."}
+};
+</script>
+</body>
+</html>
